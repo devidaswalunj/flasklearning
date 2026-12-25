@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Successful</title>
+</head>
+<body>
+    {% set current_user = request.form.get('email') or request.cookies.get('fname') %}
+    <h1>Login successful</h1>
+    <p>Welcome, {{ current_user or 'User' }}.</p>
+    <p>
+        <a href="{{ url_for('profile') }}">View profile</a> |
+       </p>
+    </script>
+</body>
+</html>

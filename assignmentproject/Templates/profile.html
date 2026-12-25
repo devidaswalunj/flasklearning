@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+    <h1>User Profile</h1>
+    {% if name %}
+    <p><strong>Email:</strong> {{ name }}</p>
+    <p>
+        <a href="{{ url_for('login') }}">Back to Login</a> |
+        <a href="{{ url_for('login') }}" id="logout-link">Log out</a>
+    </p>
+    {% else %}
+    <p>No active user cookie found. Please log in first.</p>
+
+    {% endif %}
+    <script>
+        document.getElementById("logout-link")?.addEventListener("click", function () {
+            document.cookie = "fname=; Max-Age=0; path=/";
+        });
+    </script>
+</body>
+</html>
