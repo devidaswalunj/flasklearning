@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Information</title>
+</head>
+<body>
+
+    <h1>Employee Information</h1>
+
+{% if employees %}
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>update</th>
+        </tr>
+
+        {% for i in employees %}
+        <tr>
+            <td>{{ i['id'] }}</td>
+            <td>{{ i['name'] }}</td>
+            <td>{{ i['sal'] }}</td>
+            <td><a href="/update/{{ i['id'] }}" >update</a></td>
+        </tr>
+        {% endfor %}
+
+    </table>
+    {% else %}
+    <h1>record not found</h1>
+ {% endif %}
+
+</body>
+</html>
