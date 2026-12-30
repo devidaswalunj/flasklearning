@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Department information</h1>
+{% if dept %}
+<table style="height:100px;width:500px;border:1px solid red">
+    <tr>
+        <th>Dept Id</th>
+        <th>Dept name</th>
+    </tr>
+    {% for d in dept %}
+      <tr>
+          <td>{{d.id}}</td>
+          <td>{{d.dname}}</td>
+          <td><a href="">update</a></td>
+          <td><a href="">delete</a></td>
+          <td><a href="{{ url_for('updatedept', id=d.id) }}">update</a></td>
+          <td><a href="{{ url_for('deletedept', id=d.id) }}">delete</a></td>
+      </tr>
+
+    {% endfor %}
+</table>
+{% else %}
+  <h1>Records not found</h1>
+{% endif %}
+
+</body>
+</html>

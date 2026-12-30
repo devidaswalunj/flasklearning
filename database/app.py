@@ -73,6 +73,8 @@ def update(id):
     cur.execute("select * from employeetable where id=?",(id,))
     employees = cur.fetchone()
     con.close()
+    if employees is None:
+        return "record not found"
     return render_template('update.html', employees=employees)
 
 @app.route("/updaterecord",methods=['POST'])

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{%  with message=get_flashed_messages() %}
+   {% if message %}
+      {% for msg in message %}
+          <h1>{{msg}}</h1>
+      {% endfor %}
+   {% endif %}
+{% endwith %}
+<h1>Welcome.....</h1>
+<a href="/login">Login</a>
+
+</body>
+</html>
